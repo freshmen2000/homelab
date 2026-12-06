@@ -1,0 +1,6 @@
+[Unit]
+Description=Проверка связи с домом через обратный туннель
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/home-watchdog.sh

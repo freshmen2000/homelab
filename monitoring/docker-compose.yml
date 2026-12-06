@@ -1,0 +1,25 @@
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      # Оповещения (Telegram) идут через xray бота → VPS, мимо gw
+      - HTTPS_PROXY=http://filmbot-xray:8080
+      - https_proxy=http://filmbot-xray:8080
+      # Локальные проверки и «Интернет» — напрямую
+      - NO_PROXY=localhost,127.0.0.1,192.168.0.1,192.168.0.2,192.168.0.200,ya.ru
+      - no_proxy=localhost,127.0.0.1,192.168.0.1,192.168.0.2,192.168.0.200,ya.ru
+    networks:
+      - default
+      - filmbot
+
+networks:
+  filmbot:
+    external: true
+    name: filmbot_default

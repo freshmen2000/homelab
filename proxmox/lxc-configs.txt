@@ -1,0 +1,37 @@
+### pct config 110
+arch: amd64
+cores: 1
+dev0: /dev/net/tun
+features: nesting=1
+hostname: gw
+memory: 512
+meta: ctime=1796384076,rtime=1796384076553,uid=tj67ofxedhr326a6b5ur
+nameserver: 77.88.8.8
+net0: name=eth0,bridge=vmbr0,gw=192.168.0.1,hwaddr=XX:XX:XX:XX:XX:XX,ip=192.168.0.3/24,type=veth
+onboot: 1
+ostype: debian
+rootfs: local-lvm:vm-110-disk-0,size=4G
+startup: order=1,up=10
+swap: 256
+unprivileged: 1
+
+### pct config 120
+arch: amd64
+cores: 4
+dev0: /dev/nvidia0,mode=0666
+dev1: /dev/nvidiactl,mode=0666
+dev2: /dev/nvidia-uvm,mode=0666
+dev3: /dev/nvidia-uvm-tools,mode=0666
+features: nesting=1
+hostname: ollama
+memory: 8192
+meta: ctime=1796461394,rtime=1796461394169,uid=4ev3rowhzjliugnpr77n
+nameserver: 192.168.0.2
+net0: name=eth0,bridge=vmbr0,gw=192.168.0.2,hwaddr=XX:XX:XX:XX:XX:XX,ip=192.168.0.5/24,type=veth
+onboot: 1
+ostype: debian
+rootfs: local-lvm:vm-120-disk-0,size=60G
+startup: order=5
+swap: 0
+unprivileged: 1
+
